@@ -764,7 +764,7 @@
             <tr><td>FFmpeg, ghép video và chuyển MP3</td><td class="${t.ffmpeg ? '' : 'missing'}">${esc(t.ffmpeg || 'Chưa có')}</td></tr>
             <tr><td>Deno, cần cho YouTube</td><td class="${t.deno ? '' : 'missing'}">${esc(t.deno || 'Chưa có')}</td></tr>
           </tbody></table>
-          <div class="set-line"><div class="grow"><label class="t" for="sAuto">Tự cập nhật mỗi tuần</label><div class="d">${t.checkedAt ? 'Kiểm tra lần cuối ' + fmt.when(t.checkedAt) : 'Chưa kiểm tra lần nào'}</div></div><input type="checkbox" class="switch" id="sAuto" ${s.autoUpdateTools ? 'checked' : ''}></div>
+          <div class="set-line"><div class="grow"><label class="t" for="sAuto">Tự cập nhật khi mở máy</label><div class="d">${t.checkedAt ? 'Kiểm tra lần cuối ' + fmt.when(t.checkedAt) : 'Chưa kiểm tra lần nào'}</div></div><input type="checkbox" class="switch" id="sAuto" ${s.autoUpdateTools ? 'checked' : ''}></div>
           <div class="set-line"><button class="btn" data-sact="update">${icon('retry')}Kiểm tra cập nhật ngay</button><span class="d" id="updateMsg" aria-live="polite"></span></div>
         </div>
       </section>

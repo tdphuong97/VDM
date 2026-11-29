@@ -205,6 +205,9 @@ public sealed class YtDlpTests
     [InlineData("ERROR: [youtube] abc: Sign in to confirm your age. This video may be inappropriate", "độ tuổi")]
     [InlineData("ERROR: [youtube] abc: Private video. Sign in if you've been granted access", "riêng tư")]
     [InlineData("ERROR: Unsupported URL: https://example.org", "chưa được hỗ trợ")]
+    [InlineData("ERROR: [youtube] abc: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication.", "nghi mạng này là robot")]
+    [InlineData("ERROR: [youtube] abc: Sign in to confirm you're not a bot", "đổi mạng")]
+    [InlineData("ERROR: unable to download video data: HTTP Error 429: Too Many Requests", "quá nhiều yêu cầu")]
     [InlineData(null, "Không tải được video.")]
     public void Errors_are_explained_in_vietnamese(string? raw, string expected) =>
         Assert.Contains(expected, YtDlp.FriendlyError(raw));

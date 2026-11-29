@@ -241,11 +241,19 @@ public sealed class AppHost : IDisposable
         return s;
     }
 
+    /// <summary>
+    /// yt-dlp is checked every time VDM opens (VDM starts with Windows), because an old one is the usual reason
+    /// YouTube stops working. The one-hour gap only stops a restart loop, such as the one after an app update,
+    /// from asking GitHub again and again.
+    /// </summary>
+    public static bool ToolsCheckDue(bool autoUpdate, DateTimeOffset? checkedAt, DateTimeOffset now) =>
+        autoUpdate && (checkedAt is null || now - checkedAt.Value >= TimeSpan.FromHours(1));
+
     async Task LoadToolsAsync(bool autoUpdate)
     {
         var s = Manager.Settings;
-        if (autoUpdate && s.AutoUpdateTools && File.Exists(Manager.Media.Tools.YtDlp) &&
-            (s.ToolsCheckedAt is null || DateTimeOffset.Now - s.ToolsCheckedAt > TimeSpan.FromDays(7)))
+        if (autoUpdate && File.Exists(Manager.Media.Tools.YtDlp) &&
+            ToolsCheckDue(s.AutoUpdateTools, s.ToolsCheckedAt, DateTimeOffset.Now))
         {
             try
             {

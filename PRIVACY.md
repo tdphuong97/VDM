@@ -10,7 +10,7 @@ kỳ đâu ngoài máy của bạn.
 | --- | --- | --- |
 | Trang web bạn tải file hoặc video | Khi bạn tải | Đây là việc chính của VDM |
 | `github.com` (trang phát hành của VDM) | Mỗi ngày một lần, để xem có bản mới không | Có: **Cài đặt → Cập nhật VDM** |
-| `github.com` (công cụ tải video yt-dlp) | Mỗi tuần một lần, để cập nhật yt-dlp | Có: **Cài đặt → Công cụ tải video** |
+| `github.com` (công cụ tải video yt-dlp) | Mỗi lần mở VDM (cách nhau ít nhất một giờ), để cập nhật yt-dlp | Có: **Cài đặt → Công cụ tải video** |
 | Extension ↔ VDM trên cùng máy (`localhost`, cổng 47913–47917) | Khi trình duyệt chuyển link sang VDM | Gỡ extension |
 
 Kiểm tra bản mới chỉ là tải một tệp nhỏ từ GitHub, giống mở một trang web; VDM không gửi kèm thông tin gì
@@ -24,6 +24,8 @@ Trong thư mục `%LOCALAPPDATA%\VDM`:
 - danh sách tải (địa chỉ link, tên file, nơi lưu, tiến độ) và cài đặt của bạn;
 - tên các trình duyệt đã kết nối với VDM;
 - nhật ký của công cụ tải video cho từng video (để tìm lỗi khi tải không được);
+- file `logs\probe.log`: mỗi lần VDM không lấy được thông tin một video, nó ghi giờ, link đó, phiên bản công cụ
+  tải video và lời báo lỗi của công cụ (tối đa khoảng 1 MB, tự xóa khi đầy; bạn xóa tay cũng được);
 - bộ cài của bản cập nhật trong lúc cập nhật, xóa đi ở lần mở VDM sau đó.
 
 Không có gì trong số này rời khỏi máy. Muốn xóa sạch: gỡ VDM rồi xóa thư mục `%LOCALAPPDATA%\VDM`.

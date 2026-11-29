@@ -3,6 +3,11 @@
 Mỗi mục `## <phiên bản>` là ghi chú của bản đó: `build.ps1 -Publish` đưa nó lên trang phát hành, và VDM
 hiện nó khi báo có bản mới. Mỗi dòng một ý, viết cho người dùng.
 
+## 1.3.3
+- Công cụ tải video (yt-dlp) tự cập nhật mỗi lần mở máy, không còn đợi một tuần: YouTube đổi thường xuyên nên bản cũ hay gây lỗi.
+- Khi YouTube chặn mạng ("xác nhận không phải robot"), VDM nói đúng nguyên nhân và gợi ý cách gỡ: tắt VPN, đổi mạng, đợi một lúc.
+- Khi lấy thông tin video không được, VDM ghi lời báo lỗi gốc vào `logs\probe.log` (trong thư mục dữ liệu của VDM) để dễ tìm nguyên nhân.
+
 ## 1.3.2
 - Sửa lỗi trang web chậm, giật khi cài extension VDM: nút "Tải video này" lặp vô tận mỗi khi tự ẩn đi.
 - Sửa lỗi "Tệp kê khai bị thiếu" khi cài extension: thư mục chromium không còn thư mục con dễ chọn nhầm.

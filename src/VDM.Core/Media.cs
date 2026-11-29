@@ -312,8 +312,13 @@ public static class YtDlp
             return "Trang này chưa được hỗ trợ tải video.";
         if (e.Contains("HTTP Error 403", StringComparison.OrdinalIgnoreCase))
             return "Máy chủ video từ chối (HTTP 403). Hãy cập nhật công cụ video trong Cài đặt rồi thử lại.";
+        // YouTube's "not a bot" check is decided from the network (IP) as a whole, not only from what this
+        // PC downloaded, so don't blame the user's downloads and list what usually clears it.
         if (e.Contains("Sign in to confirm you", StringComparison.OrdinalIgnoreCase))
-            return "YouTube tạm chặn máy này vì tải nhiều. Đợi một lúc rồi thử lại.";
+            return "YouTube đang nghi mạng này là robot nên chặn tải. Hãy tắt VPN, thử đổi mạng (ví dụ 4G), "
+                 + "cập nhật công cụ video trong Cài đặt, hoặc đợi vài giờ rồi thử lại.";
+        if (e.Contains("HTTP Error 429", StringComparison.OrdinalIgnoreCase) || e.Contains("Too Many Requests", StringComparison.OrdinalIgnoreCase))
+            return "YouTube tạm giới hạn máy này vì có quá nhiều yêu cầu. Đợi một lúc rồi thử lại.";
         return e.Length > 220 ? e[..220] + "…" : e;
     }
 }
@@ -370,6 +375,7 @@ public sealed class MediaDownloader(ToolPaths tools)
             if (p.ExitCode != 0 || string.IsNullOrWhiteSpace(output))
             {
                 var last = errors.Split('\n').Select(l => l.Trim()).LastOrDefault(l => l.StartsWith("ERROR:"));
+                await LogProbeFailureAsync(req.Url, p.ExitCode, errors);
                 throw new DownloadFailedException(YtDlp.FriendlyError(last ?? errors.Trim()));
             }
             return YtDlp.ParseInfo(output);
@@ -488,6 +494,31 @@ public sealed class MediaDownloader(ToolPaths tools)
         catch (IOException)
         {
             return null;
+        }
+    }
+
+    /// <summary>
+    /// A failed probe has no download item, so it left no trace. Keeps yt-dlp's raw words and its version in
+    /// probe.log (next to the download logs) so a report like "YouTube chặn" can be told apart from an old tool.
+    /// </summary>
+    async Task LogProbeFailureAsync(string url, int exitCode, string errors)
+    {
+        if (LogFolder is null) return;
+        try
+        {
+            var version = await VersionAsync(Tools.YtDlp, "--version") ?? "?";
+            Directory.CreateDirectory(LogFolder);
+            var path = Path.Combine(LogFolder, "probe.log");
+            if (File.Exists(path) && new FileInfo(path).Length > 1024 * 1024) File.Delete(path);
+            var text = errors.Trim();
+            if (text.Length > 4000) text = text[^4000..];
+            File.AppendAllText(path,
+                $"--- {DateTime.Now:yyyy-MM-dd HH:mm:ss} yt-dlp {version} exit {exitCode} {url}{Environment.NewLine}{text}{Environment.NewLine}",
+                new UTF8Encoding(false));
+        }
+        catch (Exception)
+        {
+            // Logging must never hide the real error from the user.
         }
     }
 
